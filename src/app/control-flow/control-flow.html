@@ -1,0 +1,89 @@
+<section class="control-flow-demo">
+  <!-- @if → Mostrar u ocultar condicionalmente -->
+  <h2>🎛 Control de Flujo en Angular 22</h2>
+
+  <div class="login-box">
+    <button (click)="toggleLogin()">
+      {{ usuarioLogueado ? 'Cerrar Sesión' : 'Iniciar Sesión' }}
+    </button>
+
+    @if (usuarioLogueado) {
+      <div class="bienvenida">
+        <p>👋 ¡Bienvenido, <strong>{{ nombreUsuario }}</strong>!</p>
+        @if (edad >= 18) {
+          <p class="ok">✅ Eres mayor de edad. Acceso completo.</p>
+        } @else {
+          <p class="alerta">⚠ Eres menor de edad. Algunas funciones están limitadas.</p>
+        }
+      </div>
+    } @else {
+      <div class="invitado">
+        <p>🔒 Inicia sesión para ver el contenido personalizado.</p>
+      </div>
+    }
+  </div>
+
+  <!-- @for → Repetir elementos -->
+  <h3>📦 Catálogo de Productos</h3>
+  <ul class="productos-lista">
+    @for (producto of productos; track producto.id) {
+      <li class="producto-item" [class.agotado]="!producto.disponible">
+        <span class="nombre">{{ producto.nombre }}</span>
+        <span class="precio">${{ producto.precio }}</span>
+        @if (producto.disponible) {
+          <span class="badge disponible">En stock</span>
+        } @else {
+          <span class="badge agotado">Agotado</span>
+        }
+      </li>
+    } @empty {
+      <li class="vacio">No hay productos disponibles.</li>
+    }
+  </ul>
+
+  <!-- @switch → Múltiples condiciones -->
+  <h3>🎨 Cambiar Vista: &#64;switch</h3>
+  <div class="botones-vista">
+    <button (click)="cambiarVista('lista')" [class.activo]="vistaActual === 'lista'">📋 Lista</button>
+    <button (click)="cambiarVista('grid')" [class.activo]="vistaActual === 'grid'">⊞ Grid</button>
+    <button (click)="cambiarVista('tabla')" [class.activo]="vistaActual === 'tabla'">☰ Tabla</button>
+  </div>
+  <div class="vista-contenido">
+    @switch (vistaActual) {
+      @case ('lista') {
+        <p>Mostrando productos en formato <strong>lista vertical</strong>...</p>
+      }
+      @case ('grid') {
+        <p>Mostrando productos en formato <strong>cuadrícula</strong>...</p>
+      }
+      @case ('tabla') {
+        <p>Mostrando productos en formato <strong>tabla de datos</strong>...</p>
+      }
+      @default {
+        <p>Vista no reconocida.</p>
+      }
+    }
+  </div>
+
+  <!-- @defer → Carga diferida -->
+  <h3>⏳ Carga Diferida con &#64;defer</h3>
+  <p class="explicacion">
+    El contenido dentro del bloque defer solo se carga cuando el usuario
+    hace scroll hasta esta zona. Mejora drásticamente el rendimiento inicial.
+  </p>
+  @defer (on viewport) {
+    <div class="contenido-pesado">
+      <h4>🖼 Contenido Pesado Cargado</h4>
+      <p>Este bloque se renderizó solo cuando entró a la pantalla.</p>
+      <p>En una app real, aquí podrías poner gráficos, mapas o videos.</p>
+    </div>
+  } @placeholder {
+    <div class="placeholder">
+      <p>⌛ Cargando contenido pesado...</p>
+    </div>
+  } @loading (minimum 1s) {
+    <div class="loading">
+      <p>🔄 Descargando recursos...</p>
+    </div>
+  }
+</section>

@@ -1,0 +1,49 @@
+<article class="demo-container">
+  <!-- 1. INTERPOLACIÓN: {{ }} -->
+  <h1>{{ titulo }}</h1>
+  <p>Estamos en el año: {{ 2026 }}</p>
+  <p>El doble del contador es: {{ contador * 2 }}</p>
+
+  <!-- 2. PROPERTY BINDING: [propiedad] -->
+  <img [src]="imagenUrl" [alt]="titulo" class="logo-angular" />
+  <button [disabled]="contador > 5">
+    Esto se desactiva si contador > 5
+  </button>
+
+  <!-- 3. EVENT BINDING: (evento) -->
+  <div class="botonera">
+    <button (click)="decrementar()">➖ Menos</button>
+    <span class="contador">{{ contador }}</span>
+    <button (click)="incrementar()">➕ Más</button>
+  </div>
+
+  <button (click)="mostrarMensaje()" class="btn-alert">
+    🔔 Mostrar Alerta
+  </button>
+
+  <input
+    type="text"
+    (input)="textoInput = $any($event.target).value"
+    [value]="textoInput"
+    placeholder="Escribe y mira abajo"
+  />
+  <p>Texto actual: <strong>{{ textoInput }}</strong></p>
+
+  <!-- 4. TWO-WAY BINDING: [(ngModel)] -->
+  <div class="two-way-box">
+    <label>Two-Way Binding con ngModel:</label>
+    <input type="text" [(ngModel)]="textoInput" />
+    <p class="eco">🔄 Eco: {{ textoInput }}</p>
+  </div>
+
+  <!-- Combinando todo: class binding condicional -->
+  <div
+    class="caja-estado"
+    [class.activo]="estaActivo"
+    [class.inactivo]="!estaActivo"
+    (click)="alternarEstado()"
+  >
+    Estado: {{ estaActivo ? 'ACTIVO 🟢' : 'INACTIVO 🔴' }}
+    <br><small>(Haz clic para alternar)</small>
+  </div>
+</article>

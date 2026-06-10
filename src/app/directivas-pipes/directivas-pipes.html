@@ -1,0 +1,104 @@
+<section class="directivas-pipes">
+  <h2>🎨 Directivas de Atributo + 🧪 Pipes</h2>
+
+  <!-- NgClass -->
+  <div class="panel-estado">
+    <h3>Estado del Sistema (NgClass)</h3>
+    <div class="indicador" [ngClass]="{
+      'estado-ok': estadoSistema === 'ok',
+      'estado-advertencia': estadoSistema === 'advertencia',
+      'estado-error': estadoSistema === 'error'
+    }">
+      <span class="icono">
+        @switch (estadoSistema) {
+          @case ('ok') { ✅ }
+          @case ('advertencia') { ⚠ }
+          @case ('error') { ❌ }
+        }
+      </span>
+      <span class="texto-estado">
+        {{ estadoSistema | uppercase }}
+      </span>
+    </div>
+    <div class="botones-estado">
+      <button (click)="setEstado('ok')">✅ OK</button>
+      <button (click)="setEstado('advertencia')">⚠ Advertencia</button>
+      <button (click)="setEstado('error')">❌ Error</button>
+    </div>
+  </div>
+
+  <!-- NgStyle -->
+  <div class="progreso-box">
+    <h3>Progreso de Instalación (NgStyle)</h3>
+    <div class="barra-fondo">
+      <div class="barra-relleno" [ngStyle]="{
+        'width.%': progreso,
+        'background-color': progreso < 30 ? '#dc3545' : progreso < 70 ? '#ffc107' : '#28a745'
+      }">
+        {{ progreso }}%
+      </div>
+    </div>
+    <div class="botones-progreso">
+      <button (click)="ajustarProgreso(-10)">➖ -10%</button>
+      <button (click)="ajustarProgreso(10)">➕ +10%</button>
+    </div>
+  </div>
+
+  <!-- Pipes -->
+  <div class="tabla-pipes">
+    <h3>🧪 Laboratorio de Pipes</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Original</th>
+          <th>Pipe aplicado</th>
+          <th>Resultado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>{{ precio }}</code></td>
+          <td><code>currency:'USD':'symbol':'1.2-2'</code></td>
+          <td>{{ precio | currency:'USD':'symbol':'1.2-2' }}</td>
+        </tr>
+        <tr>
+          <td><code>fecha</code></td>
+          <td><code>date:'fullDate'</code></td>
+          <td>{{ fechaActual | date:'fullDate' }}</td>
+        </tr>
+        <tr>
+          <td><code>fecha</code></td>
+          <td><code>date:'shortTime'</code></td>
+          <td>{{ fechaActual | date:'shortTime' }}</td>
+        </tr>
+        <tr>
+          <td><code>'{{ nombreProducto }}'</code></td>
+          <td><code>uppercase</code></td>
+          <td>{{ nombreProducto | uppercase }}</td>
+        </tr>
+        <tr>
+          <td><code>'{{ nombreProducto }}'</code></td>
+          <td><code>titlecase</code></td>
+          <td>{{ nombreProducto | titlecase }}</td>
+        </tr>
+        <tr>
+          <td><code>{{ pi }}</code></td>
+          <td><code>number:'1.2-4'</code></td>
+          <td>{{ pi | number:'1.2-4' }}</td>
+        </tr>
+        <tr>
+          <td><code>objeto usuario</code></td>
+          <td><code>json</code></td>
+          <td><pre>{{ usuario | json }}</pre></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pipe personalizado -->
+  <div class="pipe-custom">
+    <h3>🔧 Pipe Personalizado: Reverso</h3>
+    <p>Original: <strong>{{ nombreProducto }}</strong></p>
+    <p>Reverso: <strong>{{ nombreProducto | reverso }}</strong></p>
+  </div>
+</section>

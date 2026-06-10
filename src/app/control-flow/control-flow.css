@@ -1,0 +1,155 @@
+.control-flow-demo {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+h2 {
+  color: #dd0031;
+  border-bottom: 3px solid #dd0031;
+  padding-bottom: 0.5rem;
+}
+
+h3 {
+  color: #333;
+  margin-top: 2rem;
+}
+
+.login-box {
+  background: #f0f4f8;
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin: 1rem 0;
+}
+
+.bienvenida {
+  background: #d4edda;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+  color: #155724;
+}
+
+.alerta {
+  color: #856404;
+  background: #fff3cd;
+  padding: 0.5rem;
+  border-radius: 4px;
+  margin-top: 0.5rem;
+}
+
+.invitado {
+  color: #666;
+  font-style: italic;
+}
+
+.productos-lista {
+  list-style: none;
+  padding: 0;
+}
+
+.producto-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  margin: 0.5rem 0;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #28a745;
+  transition: all 0.2s;
+}
+
+.producto-item.agotado {
+  border-left-color: #dc3545;
+  opacity: 0.7;
+}
+
+.producto-item:hover {
+  transform: translateX(5px);
+  background: #e9ecef;
+}
+
+.nombre {
+  font-weight: 600;
+  flex: 1;
+}
+
+.precio {
+  color: #dd0031;
+  font-weight: bold;
+  margin: 0 1rem;
+}
+
+.badge {
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.badge.disponible {
+  background: #d4edda;
+  color: #155724;
+}
+
+.badge.agotado {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.vacio {
+  text-align: center;
+  color: #666;
+  padding: 2rem;
+  font-style: italic;
+}
+
+.botones-vista {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.botones-vista button {
+  background: #e9ecef;
+  color: #333;
+}
+
+.botones-vista button.activo {
+  background: #dd0031;
+  color: white;
+}
+
+.vista-contenido {
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.explicacion {
+  color: #666;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.placeholder, .loading {
+  background: #e9ecef;
+  padding: 2rem;
+  text-align: center;
+  border-radius: 8px;
+  border: 2px dashed #ccc;
+}
+
+.contenido-pesado {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 2rem;
+  border-radius: 8px;
+  text-align: center;
+}

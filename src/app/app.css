@@ -1,0 +1,47 @@
+.nav-header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0.8rem 2rem;
+  background: #dd0031;
+  color: white;
+  flex-wrap: wrap;
+}
+
+.nav-brand {
+  font-weight: bold;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+nav {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+nav a:hover {
+  background: rgba(255,255,255,0.15);
+  color: white;
+}
+
+nav a.activo {
+  background: rgba(255,255,255,0.25);
+  color: white;
+  font-weight: 600;
+}
+
+.app-container {
+  background: linear-gradient(180deg, #f5f7fa 0%, #e4e8ec 100%);
+  min-height: calc(100vh - 50px);
+  padding: 1rem;
+}
